@@ -1,4 +1,4 @@
-const CACHE = "xadrez-fc-portugal-v1";
+const CACHE = "xadrez-fc-portugal-v2";
 const FILES = ["./", "./index.html", "./styles.css", "./script.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {

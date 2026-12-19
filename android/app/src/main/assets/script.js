@@ -22,7 +22,7 @@ const symbols = {
   w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},
   b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}
 };
-let board,turn,selected,legalMoves,history,lastMove,level,thinking;
+let board,turn,selected,legalMoves,history,lastMove,level,thinking,aiTimer;
 
 function initialBoard(){
   const x=Array.from({length:8},()=>Array(8).fill(null));
@@ -42,8 +42,9 @@ function attacked(p,r,c,by){
   const dir=by==="w"?-1:1;
   for(const dc of[-1,1])if(p[r-dir]?.[c-dc]?.color===by&&p[r-dir][c-dc].type==="p")return true;
   for(const [dr,dc] of[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])if(p[r+dr]?.[c+dc]?.color===by&&p[r+dr][c+dc].type==="n")return true;
-  for(const [dr,dc] of[[-1,-1],[-1,1],[1,-1],[1,1]]){let rr=r+dr,cc=c+dc;while(inBounds(rr,cc)){const q=p[rr][cc];if(q){if(q.color===by&&(q.type==="b"||q.type==="q"))return true;if(q.type==="k"&&q.color===by)return true;break;}rr+=dr;cc+=dc;}}
-  for(const [dr,dc] of[[-1,0],[1,0],[0,-1],[0,1]]){let rr=r+dr,cc=c+dc;while(inBounds(rr,cc)){const q=p[rr][cc];if(q){if(q.color===by&&(q.type==="r"||q.type==="q"))return true;if(q.type==="k"&&q.color===by)return true;break;}rr+=dr;cc+=dc;}}
+  for(const [dr,dc] of[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]])if(p[r+dr]?.[c+dc]?.color===by&&p[r+dr][c+dc].type==="k")return true;
+  for(const [dr,dc] of[[-1,-1],[-1,1],[1,-1],[1,1]]){let rr=r+dr,cc=c+dc;while(inBounds(rr,cc)){const q=p[rr][cc];if(q){if(q.color===by&&(q.type==="b"||q.type==="q"))return true;break;}rr+=dr;cc+=dc;}}
+  for(const [dr,dc] of[[-1,0],[1,0],[0,-1],[0,1]]){let rr=r+dr,cc=c+dc;while(inBounds(rr,cc)){const q=p[rr][cc];if(q){if(q.color===by&&(q.type==="r"||q.type==="q"))return true;break;}rr+=dr;cc+=dc;}}
   return false;
 }
 function inCheck(p,color){const k=king(p,color);return k?attacked(p,k.r,k.c,color==="w"?"b":"w"):true;}
@@ -70,8 +71,8 @@ function pseudo(p,r,c){
     for(const [dr,dc] of[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]])add(r+dr,c+dc);
     if(!piece.moved&&!inCheck(p,piece.color)){
       const enemy=piece.color==="w"?"b":"w";
-      if(!p[r][7]?.moved&&p[r][7]?.type==="r"&&!p[r][5]&&!p[r][6]&&!attacked(p,r,5,enemy)&&!attacked(p,r,6,enemy))moves.push({r,c:6,castle:"k"});
-      if(!p[r][0]?.moved&&p[r][0]?.type==="r"&&!p[r][1]&&!p[r][2]&&!p[r][3]&&!attacked(p,r,3,enemy)&&!attacked(p,r,2,enemy))moves.push({r,c:2,castle:"q"});
+      if(!p[r][7]?.moved&&p[r][7]?.type==="r"&&p[r][7]?.color===piece.color&&!p[r][5]&&!p[r][6]&&!attacked(p,r,5,enemy)&&!attacked(p,r,6,enemy))moves.push({r,c:6,castle:"k"});
+      if(!p[r][0]?.moved&&p[r][0]?.type==="r"&&p[r][0]?.color===piece.color&&!p[r][1]&&!p[r][2]&&!p[r][3]&&!attacked(p,r,3,enemy)&&!attacked(p,r,2,enemy))moves.push({r,c:2,castle:"q"});
     }
   }
   return moves;
@@ -119,13 +120,15 @@ function makeMove(m){
   if(endState())return;
   if(turn==="b"){
     thinking=true;statusEl.textContent="Benfica a escolher a jogada...";undoEl.disabled=true;
-    setTimeout(aiMove,900);
+    clearTimeout(aiTimer);aiTimer=setTimeout(aiMove,900);
   }else{
     statusEl.textContent=inCheck(board,"w")?"A tua vez — estás em xeque!":"A tua vez";
   }
   undoEl.disabled=history.length===0||thinking;
 }
 function aiMove(){
+  aiTimer=null;
+  if(turn!=="b"){thinking=false;render();return;}
   const moves=allLegal(board,"b");if(!moves.length){thinking=false;render();return;}
   let chosen;
   if(level==="easy")chosen=moves[Math.floor(Math.random()*moves.length)];
@@ -173,12 +176,14 @@ difficultyEl.onclick=e=>{
 };
 undoEl.onclick=()=>{
   if(!history.length||thinking)return;
+  clearTimeout(aiTimer);aiTimer=null;
   let s=history.pop();
   if(s.turn==="b"&&history.length)s=history.pop();
   board=s.board;turn=s.turn;lastMove=s.lastMove;selected=null;legalMoves=[];thinking=false;render();
   statusEl.textContent=inCheck(board,"w")?"A tua vez — estás em xeque!":"A tua vez";
 };
 newGameEl.onclick=()=>{
+  clearTimeout(aiTimer);aiTimer=null;
   board=initialBoard();turn="w";selected=null;legalMoves=[];history=[];lastMove=null;thinking=false;
   statusEl.textContent="A tua vez";render();
 };

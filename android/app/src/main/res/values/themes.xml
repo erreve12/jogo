@@ -2,7 +2,8 @@
 <resources>
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowFullscreen">false</item>
-        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#003c96</item>
+        <item name="android:fontFamily">sans-serif</item>
         <item name="android:navigationBarColor">#003c96</item>
         <item name="android:statusBarColor">#003c96</item>
     </style>
