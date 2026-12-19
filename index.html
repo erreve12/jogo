@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#003c96">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Xadrez FC Porto vs Benfica</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <p class="eyebrow">Xadrez em casa</p>
+        <h1><span class="porto-title">FC Porto</span> <small>vs</small> <span class="benfica-title">Benfica</span></h1>
+      </div>
+      <div class="header-actions">
+        <button id="installApp" class="primary install-button" hidden>Instalar app</button>
+        <button id="newGame" class="primary">Nova partida</button>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside>
+        <div class="card">
+          <p class="label">Dificuldade</p>
+          <div class="difficulty" id="difficulty">
+            <button data-level="easy">Fácil</button>
+            <button data-level="medium" class="active">Médio</button>
+            <button data-level="hard">Difícil</button>
+          </div>
+        </div>
+        <div class="card players">
+          <div class="player">
+            <b class="porto-badge">FP</b>
+            <span><strong>Tu</strong><small>FC Porto</small></span>
+          </div>
+          <div class="vs">VS</div>
+          <div class="player">
+            <b class="benfica-badge">SB</b>
+            <span><strong>Computador</strong><small>Benfica</small></span>
+          </div>
+        </div>
+        <div class="card statusbox">
+          <p class="label">Estado</p>
+          <div id="status">A tua vez</div>
+        </div>
+        <button id="undo" class="undo">Desfazer jogada</button>
+      </aside>
+      <div class="board-wrap"><div id="board" aria-label="Tabuleiro de xadrez"></div></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
