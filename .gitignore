@@ -5,3 +5,5 @@ android/build/
 android/app/build/
 *.apk
 *.aab
+.tools-gh/
+.tools-gh.zip
