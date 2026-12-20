@@ -1,5 +1,5 @@
-const CACHE = "xadrez-fc-portugal-v2";
-const FILES = ["./", "./index.html", "./styles.css", "./script.js", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "xadrez-fc-portugal-v3";
+const FILES = ["./", "./index.html", "./styles.css", "./script.js", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
