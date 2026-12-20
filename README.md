@@ -2,6 +2,13 @@
 
 Jogo de xadrez para um jogador contra o computador, disponível como **Web App (PWA)** e **App Android** (em `android/`).
 
+## Jogar / Instalar no telemóvel (PWA)
+
+- **Link direto:** https://erreve12.github.io/jogo/
+- **Link curto:** https://tinyurl.com/2ccj5xxb
+
+No **Google Chrome (Android)**, abre o link e toca em **Instalar app** (ou menu `⋮` → **Adicionar ao ecrã principal**) para jogar em ecrã inteiro e offline.
+
 ## Funcionalidades
 
 - 3 níveis de dificuldade: **Fácil**, **Médio** e **Difícil** (algoritmo Minimax com poda alfa-beta)
